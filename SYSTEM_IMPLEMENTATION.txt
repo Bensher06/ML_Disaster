@@ -1,0 +1,110 @@
+3.8 System Implementation
+
+System implementation refers to the process of transforming the designed system architecture and machine learning models into a fully functional web application. The developed system integrates text classification prediction capabilities with a web-based interface that allows users to classify disaster-related tweets and review the results.
+
+The system was implemented using the Python programming language because of its strong support for web application development and machine learning. Python enables efficient integration of backend services, model loading, and data processing tools required for the system.
+
+The machine learning component of the system was implemented using Scikit-learn and joblib. These libraries support the training, serialization, and inference of text classification models used to assign disaster categories to tweets. The trained model processes user inputs in the form of tweet text and produces one of four categories: Rescue Request, Damage Report, Safety Update, or General Information.
+
+The backend of the system was implemented using Flask, a lightweight Python web framework used for developing APIs and rendering static pages. Flask enables communication between the user interface and the classification model by accepting tweet text submissions, invoking the model, and returning prediction results in real time.
+
+The frontend interface was developed using standard web technologies including HTML, CSS, and JavaScript. These technologies provide an interactive environment where users can input tweet text, upload batch files (admin-only), view classification results, and navigate dashboard analytics.
+
+The system uses a local SQLite database to store user authentication details, classification history, flags, likes, and repost records. This ensures that user data and classification logs are properly managed and can be retrieved efficiently when required.
+
+3.9 Model Deployment
+Integration into Software System
+The trained ML model is serialized using joblib for production deployment, enabling efficient inference within the Flask backend. The model is integrated into the Flask app as a dedicated inference component that responds to classification API requests.
+
+API Endpoints
+The deployed system exposes the following key endpoints:
+/api/classify	POST	Classifies a single tweet and returns category, confidence, and UI metadata.
+/api/classify/batch	POST	Processes a batch upload of tweets from a text or CSV file (admin only).
+/api/history	GET	Retrieves the current user's classification history.
+/api/stats	GET	Returns summary statistics for dashboard analytics.
+/api/export/csv	GET	Exports classification history as a CSV file.
+/api/export/pdf	GET	Exports classification history as a PDF report.
+/api/flag	POST	Flags a classification for manual review.
+/api/me	GET	Returns the current logged-in user session details.
+
+Real-Time vs Batch Prediction
+• Real-time inference: Individual tweet classification is processed immediately after submission. The system is designed to return predictions quickly for an interactive user experience.
+• Batch prediction: Admin users can upload a file containing multiple tweets. The system processes these entries sequentially and stores the results for review and reporting.
+
+Hardware Requirements
+• Development: Modern laptop or desktop with 4+ CPU cores, 8GB RAM, and 10GB free disk space.
+• Production: Small cloud instance such as 2 vCPU and 4GB RAM is sufficient for moderate local traffic.
+• Model inference: The Scikit-learn model runs efficiently on CPU, so dedicated GPU hardware is not required for this application.
+
+3.10.1 Software Testing
+Software testing is conducted to ensure the reliability, accuracy, and usability of the Disaster Tweet Classifier. The testing phase verifies that the application performs according to the specified requirements and produces consistent classification results.
+
+The testing process focuses on validating the functionality of the system, verifying the integration of system components, and ensuring that the final application meets the needs of its intended users. Several levels of testing are implemented to thoroughly evaluate the system. These include unit testing, integration testing, system testing, and user acceptance testing.
+
+Unit Testing
+Unit testing examines and validates the functionality of individual components within the classification system. This testing focuses on ensuring that each module performs its intended task without errors.
+
+In this system, unit testing targets important modules such as:
+● Input validation for tweet text and file uploads.
+● Classification module that loads the model and produces predictions.
+● Database access functions for recording classifications and retrieving history.
+● Session and authentication helpers for login/logout behavior.
+
+Each component is tested with valid and invalid inputs to identify issues early and ensure that the system behaves predictably.
+
+Integration Testing
+Integration testing evaluates how different modules of the system interact when combined. It ensures that data flows smoothly between the frontend, backend, model, and database.
+
+Integration tests cover flows such as:
+● Submitting tweet text and receiving a classification result.
+● Logging in, classifying tweets, and storing history records.
+● Admin batch upload and processing of multiple tweets.
+● Exporting classification history to CSV and PDF.
+
+This stage identifies communication errors, data mapping issues, and interface mismatches between components.
+
+System Testing
+System testing evaluates the performance and functionality of the complete application. It determines whether the developed system meets the specified requirements under realistic conditions.
+
+System testing includes:
+● Verifying the web interface for tweet submission and result display.
+● Testing the dashboard analytics and category summary behavior.
+● Ensuring that export and flagging features work end to end.
+● Confirming that the application remains responsive across typical usage scenarios.
+
+User Acceptance Testing (UAT)
+User Acceptance Testing is conducted to confirm that the system meets the expectations of its intended users. Selected users interact with the system, classify tweets, and review the results.
+
+During UAT, participants evaluate:
+● Ease of use for submitting tweets and viewing categories.
+● Clarity of category labels and confidence feedback.
+● Usefulness of history tracking and export functions.
+● The overall experience of the dashboard and reporting workflow.
+
+Feedback from UAT is used to improve usability, correct interface issues, and ensure the application is practical for real-world use.
+
+3.11 Performance Evaluation
+Metric	Target	Measurement Method
+Prediction Latency	< 500ms	Measured by local request timing for single tweet classification.
+Throughput	> 20 req/s	Observed using lightweight load tests against the Flask API.
+Model Inference Time	< 100ms	Benchmarked on CPU using joblib model prediction timing.
+Memory Usage	< 2GB RAM	Monitored during inference and web requests.
+API Availability	> 99% uptime	Measured during application runtime checks.
+
+Scalability Analysis
+The system is designed for local deployment and moderate usage. Horizontal scaling can be achieved by running multiple Flask instances behind a simple reverse proxy. The current SQLite backend is suitable for low-to-moderate traffic; larger deployments can migrate to a server-based database for higher concurrency.
+
+The application uses lightweight model inference and API endpoints that support both real-time and batch classification. Caching of static assets and judicious use of database connections help minimize bottlenecks.
+
+3.12 Ethical and Security Considerations
+Data Privacy
+The system stores only the information necessary for user authentication and classification history. User credentials are protected by secure password hashing, and classification logs are stored locally in SQLite. Personal information is used solely to support authenticated access and auditing of classification activity.
+
+Bias Mitigation
+The machine learning model is trained on labeled disaster tweet data and evaluated across all four categories. Model performance is assessed for each category to identify potential bias. The flagging feature allows users to mark questionable predictions, supporting ongoing review and dataset improvement.
+
+Secure Storage
+All user and classification data are stored in a local SQLite database. Sensitive credentials are hashed before storage. In a production deployment, transport security (HTTPS) should be used to protect data in transit.
+
+Access Control
+User access is restricted through login credentials. The app uses role-based access control, where admin-only features such as dashboard analytics, batch upload, and exports are hidden from viewer users. This prevents unauthorized access to management functions and helps keep review controls separate from ordinary classification use.

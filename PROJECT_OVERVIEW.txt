@@ -1,0 +1,54 @@
+Project Overview
+
+Overview
+This project is a machine learning web application for classifying disaster-related tweets into four emergency categories. The web system is built with a Flask backend, SQLite authentication and logging, and a responsive frontend for submitting tweets, reviewing results, and exporting classification reports.
+
+Short Description
+This machine learning project classifies disaster tweets as:
+🔴 Rescue Request — Someone needs immediate help.
+🟡 Damage Report — Infrastructure/property damage information.
+🟢 Safety Update — Evacuation notices, relief distribution, or safe conditions.
+⚪ General Information — Non-urgent news or updates.
+
+Web Functionalities and Description
+● Authentication: Secure registration and login for authorized users with role-based access (viewer/admin).
+● Tweet Classification: Single tweet submission and admin batch upload for rapid triage.
+● Live Feed: Immediate display of new classifications with category badges and confidence scores.
+● Result Detail: Full category explanation, urgency banners, and option to flag questionable predictions.
+● Dashboard Analytics: Admin view of category distribution, total classified tweets, average confidence, and history.
+● Export Tools: Download classified tweet records as CSV or PDF for reporting and review.
+
+Executive Summary
+The Disaster Tweet Classifier helps emergency teams and analysts triage social media reports in real time. The system applies a trained text classification model to incoming tweet text, then labels posts with a priority category that highlights urgent rescue requests and damage reports.
+
+By automating the initial classification of disaster-related tweets, the solution reduces manual review burden and speeds decision-making. It also preserves classification history and supports exportable records for operational review.
+
+Significance of the Project
+Disaster response depends on distinguishing urgent needs from general updates. This tool gives response coordinators a practical way to classify text reports quickly, helping them identify rescue requests and damage reports before committing resources.
+
+The system supports better situational awareness, faster triage of social media content, and structured tracking of tweet classification results. It also demonstrates how machine learning can improve emergency information workflows.
+
+Objectives
+The main objective is to design and validate a machine learning-based web system for classifying disaster tweets.
+Specifically, the project aims to:
+● Automatically classify disaster-related tweets into four categories.
+● Distinguish urgent rescue requests from non-urgent reports.
+● Provide a searchable history of classified tweets.
+● Support CSV and PDF export of classification logs.
+● Offer admin analytics on model output and category distribution.
+
+Scope of the Project
+The system focuses on disaster tweet triage and does not act as an emergency dispatch service.
+Key scope boundaries:
+● Main Deliverables: Tweet classification interface, admin dashboard, export functions, classification history, and model-backed category prediction.
+● Intended Use: Designed for response analysts and emergency support teams as a monitoring and prioritization tool.
+● Exclusions: Does not include real-time social media integration, geolocation, direct dispatch control, or medical advice.
+● Data Boundaries: Uses user-entered tweet text and stored classification records only. It does not integrate hospital or laboratory systems.
+● System Limitations: Outputs depend on tweet content quality and category definitions, and the tool is meant to support human judgment rather than replace it.
+
+Review of Related Literature
+Social media text classification has become an important resource for disaster management. Studies show that machine learning classifiers can improve the speed and accuracy of identifying urgent requests, damage reports, and safety updates from noisy tweet streams.
+
+Research on disaster informatics highlights the value of supervised text models that distinguish between actionable rescue needs and general situational awareness content. Effective systems combine textual feature engineering, classification metrics, and human review to minimize false negatives in urgent categories.
+
+This project follows those principles by using a model-backed classifier with a heuristic fallback, preserving classification history, and offering clear category labels that response teams can interpret quickly.

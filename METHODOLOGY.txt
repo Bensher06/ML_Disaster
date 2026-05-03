@@ -1,0 +1,181 @@
+Methodology
+3.1 Research Design
+This study adopts a Design and Development Research approach because its objective is to build, evaluate, and deploy a working machine learning web system for disaster tweet classification. The research design focuses on producing a system that integrates text-based machine learning, web interaction, and operational reporting for emergency triage.
+
+Overview of System Development and Machine Learning Integration
+The system is a web-based emergency triage tool that classifies tweets into four categories: Rescue Request, Damage Report, Safety Update, and General Information. The application integrates a Flask backend, SQLite database, and a trained ML model to support authentication, classification, history logging, and reporting.
+The development process follows the System Development Life Cycle (SDLC), which includes planning, analysis, design, implementation, testing, and evaluation.
+
+3.2 System Development Methodology
+Specify your software development model: Agile (Scrum)
+Disaster Tweet Classification System
+
+PHASE 1 - PLANNING
+● Define project scope and goals
+● Identify target users (emergency responders, analysts, humanitarian organizations)
+● Determine software and deployment requirements
+
+PHASE 2 - ANALYSIS
+● Identify dataset sources and label taxonomy
+● Gather disaster tweet data and category labels
+● Analyze dataset quality and label distribution
+● Propose system architecture and interface requirements
+● Determine database and ML pipeline requirements
+● Identify key product features
+
+PHASE 3 - DESIGN
+● Design user interface for tweet submission, history, and dashboard
+● Create system prototype for classification and reporting
+● Finalize design documentation and component layout
+
+PHASE 4 - CODING
+● Develop Module 1 – User registration/login
+● Develop Module 2 – Tweet classification interface
+● Develop Module 3 – Result detail and urgency banners
+● Develop Module 4 – Batch classification and history logging
+● Develop Module 5 – Admin analytics dashboard and exports
+● Develop Module 6 – Flagging and review workflow
+● Integrate all modules and ensure secure session handling
+● Debug and update the complete system
+
+PHASE 5 - TESTING
+● Create a testing plan for functional and UI testing
+● Validate login, authorization, and user session behavior
+● Test single and batch tweet classification flows
+● Validate export CSV/PDF output and history queries
+● Conduct user acceptance testing for web workflows
+
+PHASE 6 - MAINTENANCE
+● Create product documentation and user guide
+● Perform corrective maintenance and bug fixes
+● Perform improvements based on user feedback
+● Finalize project documentation and deployment notes
+
+Deliverables
+PHASE 1 - PLANNING
+● Project scope and goals document
+● User and system requirement specifications
+● Planning documentation
+
+PHASE 2 - ANALYSIS
+● Dataset collection and analysis documentation
+● System architecture and dataset summary
+● Feature and requirement specification documents
+● Finalized analysis documentation
+
+PHASE 3 - DESIGN
+● User interface design document
+● System prototype and workflow diagrams
+● Final design documentation
+
+PHASE 4 - CODING
+● Implemented user authentication and authorization
+● Tweet classification interface and backend API
+● Admin dashboard and reporting modules
+● Batch upload and export functionality
+● Integrated system and final code documentation
+
+PHASE 5 - TESTING
+● Test plan document
+● Bug reports and resolution logs
+● User acceptance testing results
+● Export and validation documentation
+
+PHASE 6 - MAINTENANCE
+● User manual and operation guide
+● Maintenance and improvement report
+● Final project documentation
+
+3.3 System Architecture Design
+3.3.1 Overall Architecture
+High-level diagram
+Layer	Components	Responsibility
+Client Layer	Web Browser	Collects tweet text, shows classification results, displays dashboard.
+Server Layer	Flask (Python)	Handles authentication, API requests, classification, exports, and data storage.
+Database Layer	SQLite	Stores users, classification history, flags, and export metadata.
+ML Model Layer	Scikit-learn / joblib	Predicts tweet categories and computes confidence scores.
+Deployment	Localhost / Flask	Serves the web application and backend APIs.
+
+3.3.2 ML Pipeline Machine
+The machine learning pipeline is an end-to-end workflow from raw tweet text to category inference.
+Stage	Description	Key Technology
+1. Data Input	Collect tweet text and category label from dataset and user input.	CSV files, API input
+2. Preprocessing	Clean text, normalize case, remove noise, and tokenize.	Python, regex, text normalization
+3. Feature Extraction	Transform cleaned text into numeric features using TF-IDF or n-grams.	Scikit-learn TF-IDF Vectorizer
+4. Model Training	Train classification models on labeled disaster tweet data.	Scikit-learn (RandomForest, LogisticRegression, SVM)
+5. Model Validation	Evaluate model performance using cross-validation and held-out test data.	Scikit-learn metrics, confusion matrix
+6. Deployment	Serve classification predictions in the Flask web app.	Flask, joblib
+
+3.4 Data Collection
+The data used in this study is disaster-related tweet text labeled with one of four categories. The dataset is stored in the project datasets folder and is designed to represent real-world emergency reporting on social media.
+The dataset includes tweets with short text content and corresponding labels such as Rescue Request, Damage Report, Safety Update, and General Information. This labeled text data is suitable for supervised learning and for training models that can triage disaster information.
+Data sources are limited to publicly available disaster tweet collections and simulated emergency reports. The dataset is handled with basic preprocessing and is used solely for system development and evaluation.
+
+3.5 Data Preprocessing
+Text preprocessing is applied to ensure consistent input for machine learning models.
+The process includes:
+● Removing duplicates and empty tweets.
+● Lowercasing text and trimming whitespace.
+● Removing URLs, mentions, hashtags, and non-alphanumeric noise.
+● Tokenizing words and optionally removing stop words.
+● Converting text into numeric feature vectors using TF-IDF.
+
+Categorical labels are cleaned and mapped to the four target classes. The dataset is split into training, validation, and testing subsets to support model development and performance evaluation.
+
+3.6 Feature Engineering
+Feature engineering focuses on extracting meaningful text features from disaster tweets.
+Key steps include:
+● Text normalization: lowercasing, punctuation removal, and token cleaning.
+● N-gram extraction: unigrams and bigrams capture common disaster phrases.
+● TF-IDF weighting: highlights terms that are important within the corpus.
+● Keyword signals: rescue, damage, evacuation, shelter, and urgency terms are emphasized in the model.
+
+Feature selection improves model performance by reducing noise and focusing on terms that differentiate categories. The final feature vector is used to train supervised classifiers.
+
+3.7 Machine Learning Model Development
+3.7.1 Model Selection
+Several classification algorithms were evaluated for disaster tweet triage:
+Model	Type	Description
+Logistic Regression	Linear Classification	Baseline text classifier for multi-class tweet labels.
+Random Forest	Ensemble Learning	Tree-based classifier that handles text features and reduces overfitting.
+Support Vector Machine (SVM)	Kernel-based Classification	Effective for text data with high-dimensional TF-IDF features.
+
+Justification for Model Selection
+The primary model is selected based on performance and reliability on tweet text. Logistic Regression and Random Forest are strong candidates due to their balance between speed and accuracy for multi-class text classification. An SVM may also be considered for comparison.
+
+3.7.2 Training Process
+The dataset is divided into:
+Training Set – 70% of the data used for model training.
+Validation Set – 15% used to tune hyperparameters and select the best model.
+Testing Set – 15% used to evaluate the final model performance.
+
+During training, the model learns patterns between tweet words and the four disaster categories. Input features include TF-IDF vectors computed from tweet text.
+
+Hyperparameter Tuning and Validation
+Hyperparameters are tuned using grid search and cross-validation. Example parameters include:
+● Regularization strength and solver type for Logistic Regression.
+● Number of trees and maximum depth for Random Forest.
+● Kernel type and C penalty for SVM.
+
+Cross-Validation Strategy
+K-fold cross-validation is applied to ensure stable model performance. The dataset is split into k folds, each fold is used once for validation, and average metrics are computed across folds.
+
+3.7.3 Model Evaluation Metrics
+Evaluation metrics for this classification task include:
+Accuracy	Overall proportion of correctly predicted tweets.
+Precision	Correct positive predictions for each category.
+Recall	Ability to detect all relevant tweets in each category.
+F1-Score	Harmonic mean of precision and recall.
+Confusion Matrix	Shows category-level classification performance.
+
+System Overview
+The system collects tweet text through a web form, preprocesses the text, applies a trained classification model, and returns a category with confidence. The web app also stores classification history, supports batch CSV uploads for admin users, and provides analytics and export tools.
+
+Testing and Validation
+System testing includes:
+● Functional testing of authentication, tweet submission, batch upload, and export.
+● Validation of classification output for different emergency categories.
+● Verification of admin-only dashboard access and history queries.
+● Confirmation of fallback heuristic behavior when the ML model file is absent.
+
+The system is validated as a tool for improving disaster tweet triage and for supporting rapid classification of urgent rescue, damage, and safety-related messages.
